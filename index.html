@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e9">
+  <meta name="description" content="MiL — Just Me, Myself, and I. Personal digital card.">
+  <title>MiL | Just Me, Myself, and I</title>
+  <style>
+    :root {
+      --cream:#f5f1e9; --paper:#fffdf8; --sage:#879985; --deep:#34443b;
+      --rose:#d8aaa2; --ink:#303a33; --muted:#788078; --line:#e8e2d8;
+      --shadow:0 18px 50px rgba(54,65,55,.10);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:
+      radial-gradient(circle at 10% 8%,rgba(216,170,162,.22),transparent 28%),
+      radial-gradient(circle at 90% 85%,rgba(135,153,133,.20),transparent 30%),var(--cream);
+      color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;padding:28px 16px 40px}
+    .wrap{width:min(100%,480px);margin:auto}
+    .topline{display:flex;justify-content:space-between;align-items:center;margin:0 5px 16px;color:var(--muted);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+    .card{background:rgba(255,253,248,.88);border:1px solid rgba(255,255,255,.8);border-radius:30px;padding:30px 24px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+    .profile{text-align:center;padding:8px 4px 24px}
+    .avatar{width:100px;height:100px;margin:0 auto 17px;border-radius:50%;display:grid;place-items:center;
+      background:linear-gradient(145deg,#d9e0d3,#ead1ca);border:5px solid #fff;box-shadow:0 8px 22px #87998535;
+      color:var(--deep);font-family:Georgia,serif;font-size:34px}
+    h1{font-family:Georgia,"Times New Roman",serif;font-size:36px;font-weight:500;letter-spacing:.02em;margin:0}
+    .nickname{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin-top:7px}
+    .tagline{font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px;margin:17px 0 0}
+    .ornament{display:flex;align-items:center;gap:12px;color:var(--rose);font-size:12px;margin:2px 0 22px}
+    .ornament:before,.ornament:after{content:"";height:1px;background:var(--line);flex:1}
+    .section-label{font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);margin:0 0 12px 3px}
+    .links{display:grid;gap:10px}
+    .link{display:flex;align-items:center;gap:13px;padding:14px 15px;border:1px solid var(--line);border-radius:16px;
+      text-decoration:none;color:var(--ink);background:#fffefa;transition:.2s ease}
+    .link:hover{transform:translateY(-2px);border-color:#b7c3b2;box-shadow:0 8px 20px #34443b0d}
+    .ico{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#edf0e9;color:var(--deep);font-size:17px}
+    .link:nth-child(2) .ico{background:#f5e9e5;color:#9b625b}
+    .link:nth-child(3) .ico{background:#eeeaf2;color:#71617d}
+    .link:nth-child(4) .ico{background:#f5eee0;color:#947747}
+    .link strong{display:block;font-size:14px;font-weight:600}
+    .link small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    .arrow{margin-left:auto;color:#9ba49a;font-size:18px}
+    .gcash{margin-top:22px;padding:18px;border-radius:20px;background:#f0f2eb;border:1px solid #e2e8dd;text-align:center}
+    .gcash h2{font:500 19px Georgia,serif;margin:0 0 5px}
+    .gcash p{font-size:11px;color:var(--muted);margin:0 0 13px}
+    .qrbox{width:158px;height:158px;margin:auto;background:#fff;border:1px dashed #b8c4b3;border-radius:14px;display:grid;place-items:center;padding:12px;color:var(--muted);font-size:11px;line-height:1.5}
+    .qrbox img{max-width:100%;max-height:100%;object-fit:contain}
+    .bank-section{margin-top:22px}
+    .bank-card{background:#fffefa;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}
+    .bank-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .bank-logo{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#f5e9e5;color:#9b625b;font-weight:700;font-size:12px}
+    .bank-title strong{display:block;font-size:14px}
+    .bank-title small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    .bank-detail{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:12px}
+    .bank-detail span:first-child{color:var(--muted)}
+    .copy-btn{border:0;border-radius:9px;padding:7px 10px;background:#e9eee6;color:var(--deep);font-size:11px;font-weight:600;cursor:pointer}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+    .action{border:0;border-radius:14px;padding:13px 10px;background:var(--deep);color:white;text-decoration:none;text-align:center;font-size:12px;font-weight:600;cursor:pointer}
+    .action.secondary{background:#e9eee6;color:var(--deep)}
+    .note{font-size:10px;color:var(--muted);line-height:1.5;margin:13px 2px 0}
+    footer{text-align:center;color:#92988f;font-size:10px;letter-spacing:.1em;margin:22px 0 0}
+    .edit-hint{font-size:11px;color:#8a756d;text-align:center;margin:15px 0 0}
+    @media(max-width:360px){.card{padding:25px 17px}h1{font-size:32px}.actions{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topline"><span>Digital profile</span><span>✦ MiL</span></div>
+    <section class="card">
+      <header class="profile">
+        <div class="avatar" aria-label="MiL initials">MiL</div>
+        <h1>Milson Lucas</h1>
+        <div class="nickname">— MiL —</div>
+        <p class="tagline">Just Me, Myself, and I.</p>
+      </header>
+      <div class="ornament">✿</div>
+      <p class="section-label">Find me around the web</p>
+      <nav class="links" aria-label="Social links">
+        <a class="link" id="facebookLink" href="#" target="_blank" rel="noopener">
+          <span class="ico">f</span><span><strong>Facebook</strong><small>Connect with me</small></span><span class="arrow">↗</span>
+        </a>
+        <a class="link" id="tiktokLink" href="#" target="_blank" rel="noopener">
+          <span class="ico">♪</span><span><strong>TikTok</strong><small>Follow my videos</small></span><span class="arrow">↗</span>
+        </a>
+        <a class="link" id="messengerLink" href="#" target="_blank" rel="noopener">
+          <span class="ico">✉</span><span><strong>Messenger</strong><small>Send me a message</small></span><span class="arrow">↗</span>
+        </a>
+        <a class="link" id="phoneLink" href="#">
+          <span class="ico">☎</span><span><strong>Contact Number</strong><small id="phoneText">Add your number</small></span><span class="arrow">↗</span>
+        </a>
+      </nav>
+      <section class="gcash">
+        <h2>Send a little something ♡</h2>
+        <p>Scan my GCash QR code</p>
+        <div class="qrbox" id="qrBox">Your GCash QR image will appear here.</div>
+        <p class="note">For your safety, only upload your official GCash receive-money QR code. Never share your MPIN or OTP.</p>
+      </section>
+      <section class="bank-section">
+        <p class="section-label">Bank accounts</p>
+        <div id="bankAccounts"></div>
+      </section>
+      <div class="actions">
+        <a class="action" id="saveContact" href="milson-lucas.vcf" download>＋ Save Contact</a>
+        <a class="action secondary" href="#facebookLink" onclick="document.getElementById('facebookLink').focus()">Connect with me</a>
+      </div>
+      <p class="edit-hint">A little space on the internet, just for me.</p>
+    </section>
+    <footer>MADE WITH ♡ · MiL</footer>
+  </main>
+  <script>
+    /*
+      EDIT YOUR DETAILS HERE.
+      To add another bank later, copy one bank object inside BANK_ACCOUNTS
+      and change its bank, accountName, and accountNumber values.
+      Do not add PINs, passwords, CVVs, or OTPs.
+    */
+    const profile = {
+      facebook: "https://www.facebook.com/your.username",
+      tiktok: "https://www.tiktok.com/@yourusername",
+      messenger: "https://m.me/your.username",
+      phone: "+63XXXXXXXXXX",
+      contactName: "Milson Lucas"
+    };
+
+    const BANK_ACCOUNTS = [
+      {
+        bank: "BPI",
+        accountName: "Milson Lucas",
+        accountNumber: "ADD YOUR BPI ACCOUNT NUMBER"
+      }
+      // Add more banks below by copying this format:
+      // ,{ bank: "BDO", accountName: "Milson Lucas", accountNumber: "YOUR ACCOUNT NUMBER" }
+    ];
+
+    document.getElementById("facebookLink").href = profile.facebook;
+    document.getElementById("tiktokLink").href = profile.tiktok;
+    document.getElementById("messengerLink").href = profile.messenger;
+    document.getElementById("phoneLink").href = "tel:" + profile.phone;
+    document.getElementById("phoneText").textContent =
+      profile.phone === "+63XXXXXXXXXX" ? "Add your number" : profile.phone;
+
+    const qr = document.createElement("img");
+    qr.src = "gcash-qr.png";
+    qr.alt = "GCash QR code";
+    qr.onload = () => {
+      const box = document.getElementById("qrBox");
+      box.textContent = "";
+      box.appendChild(qr);
+    };
+
+    const bankContainer = document.getElementById("bankAccounts");
+    BANK_ACCOUNTS.forEach((account, index) => {
+      const card = document.createElement("div");
+      card.className = "bank-card";
+
+      const top = document.createElement("div");
+      top.className = "bank-top";
+      const logo = document.createElement("div");
+      logo.className = "bank-logo";
+      logo.textContent = account.bank.slice(0, 3).toUpperCase();
+
+      const title = document.createElement("div");
+      title.className = "bank-title";
+      const bankName = document.createElement("strong");
+      bankName.textContent = account.bank;
+      const holder = document.createElement("small");
+      holder.textContent = account.accountName;
+      title.append(bankName, holder);
+      top.append(logo, title);
+
+      const detail = document.createElement("div");
+      detail.className = "bank-detail";
+      const number = document.createElement("span");
+      number.textContent = account.accountNumber;
+      const copy = document.createElement("button");
+      copy.className = "copy-btn";
+      copy.type = "button";
+      copy.textContent = "Copy number";
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(account.accountNumber);
+          copy.textContent = "Copied!";
+          setTimeout(() => copy.textContent = "Copy number", 1500);
+        } catch {
+          copy.textContent = "Copy unavailable";
+        }
+      });
+      detail.append(number, copy);
+      card.append(top, detail);
+      bankContainer.appendChild(card);
+    });
+
+    const vcf = [
+      "BEGIN:VCARD", "VERSION:3.0",
+      "FN:" + profile.contactName,
+      "N:Lucas;Milson;;;",
+      "TEL;TYPE=CELL:" + profile.phone,
+      "NOTE:MiL - Just Me, Myself, and I",
+      "END:VCARD"
+    ].join("\\r\\n");
+    const contactUrl = URL.createObjectURL(new Blob([vcf], {type:"text/vcard"}));
+    const save = document.getElementById("saveContact");
+    save.href = contactUrl;
+    save.download = "Milson-Lucas.vcf";
+  </script>
+</body>
+</html>
